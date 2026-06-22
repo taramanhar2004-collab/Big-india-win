@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameVerse Pro - Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard-body" onload="checkAuth(); loadDashboard();">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="side-logo">🎮</div>
+      <div>
+        <h2>GameVerse</h2>
+        <p>Pro Portal</p>
+      </div>
+    </div>
+
+    <nav class="side-nav">
+      <a href="index.html" class="active">🏠 Dashboard</a>
+      <a href="#" onclick="showToast('Wallet page Part 2 me aayega')">💰 Wallet</a>
+      <a href="#" onclick="showToast('Games page Part 2 me aayega')">🎯 Games</a>
+      <a href="#" onclick="showToast('Leaderboard Part 4 me aayega')">🏆 Leaderboard</a>
+      <a href="#" onclick="showToast('Profile section niche diya gaya hai')">👤 Profile</a>
+      <a href="#" onclick="logoutUser()">🚪 Logout</a>
+    </nav>
+
+    <div class="side-bonus-box">
+      <h3>Daily Bonus</h3>
+      <p>Roz ek baar coins claim karo</p>
+      <button class="small-btn" onclick="claimDailyBonus()">Claim +50</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-area">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div>
+        <h1>Welcome, <span id="dashUser">Player</span> 👋</h1>
+        <p>Professional gaming dashboard ready hai</p>
+      </div>
+
+      <div class="topbar-right">
+        <div class="wallet-pill">
+          💰 Wallet: <span id="walletBalance">0</span> Coins
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-panel">
+      <div class="hero-left">
+        <span class="hero-tag">🔥 Trending Demo Money Game Platform</span>
+        <h2>Play • Win Coins • Build Profile</h2>
+        <p>
+          Ye professional gaming dashboard ka Part 1 hai. Isme account system,
+          dashboard UI, wallet preview, daily bonus aur profile section ready hai.
+          Next parts me Spin, Scratch, Lucky Number, Quiz, Tic Tac Toe sab add honge.
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary-btn" onclick="showToast('Games Part 2 aur Part 3 me add honge')">Start Playing</button>
+          <button class="secondary-btn" onclick="claimDailyBonus()">Claim Bonus</button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-mini-card">
+          <h3>Live Stats</h3>
+          <div class="live-stats">
+            <div>
+              <strong id="gamesCount">6</strong>
+              <span>Games</span>
+            </div>
+            <div>
+              <strong id="bonusCount">50</strong>
+              <span>Bonus</span>
+            </div>
+            <div>
+              <strong id="rankText">Bronze</strong>
+              <span>Rank</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards -->
+    <section class="dashboard-grid">
+      <div class="dash-card gradient-card pink">
+        <h3>Total Coins</h3>
+        <p id="cardCoins">0</p>
+        <span>Wallet balance preview</span>
+      </div>
+
+      <div class="dash-card gradient-card blue">
+        <h3>Daily Bonus</h3>
+        <p>+50</p>
+        <span>Claim once every day</span>
+      </div>
+
+      <div class="dash-card gradient-card purple">
+        <h3>Games Ready</h3>
+        <p>6+</p>
+        <span>Spin, Scratch, Lucky, Quiz...</span>
+      </div>
+
+      <div class="dash-card gradient-card gold">
+        <h3>User Rank</h3>
+        <p id="rankCard">Bronze</p>
+        <span>More coins = higher rank</span>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="section-box">
+      <div class="section-head">
+        <h2>Quick Actions</h2>
+        <p>Ye buttons aage ke parts me real pages se connect honge</p>
+      </div>
+
+      <div class="quick-grid">
+        <button class="quick-card" onclick="showToast('Spin & Win Part 3 me aayega')">
+          🎡 <span>Spin & Win</span>
+        </button>
+
+        <button class="quick-card" onclick="showToast('Scratch Card Part 3 me aayega')">
+          🎫 <span>Scratch Card</span>
+        </button>
+
+        <button class="quick-card" onclick="showToast('Lucky Number Part 3 me aayega')">
+          🍀 <span>Lucky Number</span>
+        </button>
+
+        <button class="quick-card" onclick="showToast('Quiz Game Part 4 me aayega')">
+          🧠 <span>Quiz Game</span>
+        </button>
+
+        <button class="quick-card" onclick="showToast('Tic Tac Toe Part 4 me aayega')">
+          ❌⭕ <span>Tic Tac Toe</span>
+        </button>
+
+        <button class="quick-card" onclick="showToast('Wallet page Part 2 me aayega')">
+          💰 <span>Wallet</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Profile -->
+    <section class="section-box">
+      <div class="section-head">
+        <h2>Your Profile</h2>
+        <p>User information aur progress yahan dikhega</p>
+      </div>
+
+      <div class="profile-box">
+        <div class="profile-avatar">👤</div>
+
+        <div class="profile-info">
+          <div class="profile-item">
+            <label>Name</label>
+            <strong id="profileName">Player</strong>
+          </div>
+
+          <div class="profile-item">
+            <label>Email</label>
+            <strong id="profileEmail">example@gmail.com</strong>
+          </div>
+
+          <div class="profile-item">
+            <label>Wallet Coins</label>
+            <strong id="profileCoins">0</strong>
+          </div>
+
+          <div class="profile-item">
+            <label>Current Rank</label>
+            <strong id="profileRank">Bronze</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notice -->
+    <section class="section-box">
+      <div class="section-head">
+        <h2>Project Progress</h2>
+        <p>Abhi Part 1 complete hua hai</p>
+      </div>
+
+      <div class="notice-box">
+        <ul>
+          <li>✅ Signup / Login system ready</li>
+          <li>✅ Dashboard professional UI ready</li>
+          <li>✅ Wallet preview + coins system ready</li>
+          <li>✅ Daily bonus system ready</li>
+          <li>⏳ Wallet page Part 2 me aayega</li>
+          <li>⏳ Spin, Scratch, Lucky Part 3 me aayega</li>
+          <li>⏳ Quiz, Tic Tac Toe, Leaderboard Part 4 me aayega</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">Notification</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
